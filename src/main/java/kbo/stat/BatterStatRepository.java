@@ -5,4 +5,5 @@ import java.util.List;
 
 public interface BatterStatRepository extends JpaRepository<BatterStat, Long> {
     List<BatterStat> findByPlayerId(Long playerId);
+    List<BatterStat> findTop10BySeasonOrderByHomeRunsDesc(Integer season);
 }
