@@ -19,14 +19,20 @@ public class PlayerController {
     private final PlayerRepository playerRepository;
 
     @GetMapping
-    public List<PlayerResponse> getPlayers(@RequestParam(required = false) Long teamId) {
+    public List<PlayerResponse> getPlayers(
+            @RequestParam(required = false) Long teamId,
+            @RequestParam(required = false) String name){
+
         List<Player> players;
 
-        if (teamId != null) {
+        if (name != null && !name.isBlank()) {
+            players = playerRepository.findByNameContaining(name);
+        } else if (teamId!=null) {
             players = playerRepository.findByTeamId(teamId);
         } else {
             players = playerRepository.findAll();
         }
+
         return players.stream()
                 .map(PlayerResponse::from)
                 .toList();
