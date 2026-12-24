@@ -27,6 +27,12 @@ public class DataInitializer implements CommandLineRunner {
         Team kia = teamRepository.save(new Team("KIA 타이거즈", "광주", 1982));
         Team samsung = teamRepository.save(new Team("삼성 라이온즈", "대구", 1982));
         Team doosan = teamRepository.save(new Team("두산 베어스", "서울", 1982));
+        Team kiwoom = teamRepository.save(new Team("키움 히어로즈", "서울", null));
+        Team ssg = teamRepository.save(new Team("SSG 랜더스", "인천", null));
+        Team kt = teamRepository.save(new Team("KT 위즈", "수원", null));
+        Team nc = teamRepository.save(new Team("NC 다이노스", "창원", null));
+        Team hanwha = teamRepository.save(new Team("한화 이글스", "대전", null));
+        Team lotte = teamRepository.save(new Team("롯데 자이언츠", "부산", null));
 
 
         playerRepository.save(new Player("홍길동", "투수",LocalDate.of(1995, 3, 1), 11, lg));
