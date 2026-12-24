@@ -8,12 +8,12 @@ public record BatterStatResponse(
         Integer hits,
         Integer homeRuns,
         Integer rbi,
-        double battingAverage
+        Double battingAverage
 ) {
     public static BatterStatResponse from(BatterStat stat) {
-        double average = 0.0;
-        if (stat.getAtBats() != null && stat.getAtBats() > 0) {
-            average = Math.round((double) stat.getHits() / stat.getAtBats() * 1000 / 1000.0);
+        Double average = null;
+        if (stat.getAtBats() != null && stat.getAtBats() > 0 && stat.getHits() != null) {
+            average = (double) Math.round((double) stat.getHits() / stat.getAtBats() * 1000) / 1000.0;
 
         }
         return new BatterStatResponse(
