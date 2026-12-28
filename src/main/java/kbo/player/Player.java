@@ -36,4 +36,12 @@ public class Player {
         this.backNumber = backNumber;
         this.team = team;
     }
+
+    public void update(String name, String position, LocalDate birthDate, Integer backNumber, Team team) {
+        this.name = name;
+        this.position = position;
+        this.birthDate = birthDate;
+        this.backNumber = backNumber;
+        this.team = team;
+    }
 }
