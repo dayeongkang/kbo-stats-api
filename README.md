@@ -32,18 +32,15 @@
 
 
 1. Docker Desktop 실행
-
-2. 프로젝트 폴더에서 MySQL 실행
-
-   ```
-
+2. 환경 파일 만들기: '.env.example'을 복사해
+'.env'로 이름을 바꾸고, 'DB_PASSWORD'에 본인이 정한 DB 비밀번호를 입력합니다.
+3. MySQL 실행
    docker compose up -d
 
-   ```
+4. 'KboStatsApiApplication' 실행
+5. API 문서(Swagger) 확인: http://localhost:8080/swagger-ui/index.html
 
-3. `KboStatsApiApplication` 실행
-
-4. API 문서(Swagger) 확인: http://localhost:8080/swagger-ui/index.html
+',env'는 '.gitignore'에 등록되어 있어 저장소에 올라가지 않습니다.
 
 
 
@@ -85,6 +82,12 @@
 
 - pitcher_stat: 투수 시즌 기록 (player와 N:1)
 
+
+## 보안
+
+
+
+- DB 비밀번호는 코드에 넣지 않고 환경 파일로 분리했다
 
 
 ## 앞으로 할 일
