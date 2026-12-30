@@ -7,4 +7,5 @@ public interface BatterStatRepository extends JpaRepository<BatterStat, Long> {
     List<BatterStat> findByPlayerId(Long playerId);
     List<BatterStat> findTop10BySeasonOrderByHomeRunsDesc(Integer season);
     boolean existsBySeason(Integer season);
+    boolean existsByPlayerId(Long playerId);
 }

@@ -2,6 +2,8 @@ package kbo.player;
 
 import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
+import kbo.stat.BatterStatRepository;
+import kbo.stat.PitcherStatRepository;
 import kbo.team.Team;
 import kbo.team.TeamRepository;
 import kbo.team.TeamResponse;
@@ -22,6 +24,8 @@ public class PlayerController {
 
     private final PlayerRepository playerRepository;
     private final TeamRepository teamRepository;
+    private final BatterStatRepository batterStatRepository;
+    private final PitcherStatRepository pitcherStatRepository;
 
     @GetMapping
     public List<PlayerResponse> getPlayers(
@@ -92,6 +96,13 @@ public class PlayerController {
                     HttpStatus.NOT_FOUND, "선수를 찾을 수 없습니다.");
 
         }
+        if(batterStatRepository.existsByPlayerId(id)
+            || pitcherStatRepository.existsByPlayerId(id)) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT, "시즌 기록이 있는 선수는 삭제할 수 없습니다.");
+
+        }
+
         playerRepository.deleteById(id);
     }
 }
